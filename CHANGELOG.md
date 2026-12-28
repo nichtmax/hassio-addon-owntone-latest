@@ -1,3 +1,8 @@
+## 29.4-shairport33
+
+- Request individual track, artist, album, progress and artwork tags for OwnTone when metadata is enabled. Keep AirPlay 2 audio and timing.
+- Reconnect the sender after updating so it negotiates the new metadata format.
+
 ## 29.4-shairport32
 
 - Enable AirPlay 2 reception with Shairport Sync 5.9 and supervised NQPTP 1.2.9.

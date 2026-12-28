@@ -98,7 +98,12 @@ for metadata in true false; do
         [ "$ignore" = true ] && expected=yes
         grep -F "ignore_volume_control = \"$expected\";" \
             "$TMP/volume-$metadata-$ignore/shairport.conf" >/dev/null
+        conf="$TMP/volume-$metadata-$ignore/shairport.conf"
+        grep -F 'service_type = "airplay2";' "$conf" >/dev/null
         if [ "$metadata" = true ]; then
+            sed -n '/^diagnostics = {/,/^};/p' "$conf" | grep -F 'get_plist_metadata = "no";' >/dev/null
+            grep -F 'include_cover_art = "yes";' "$conf" >/dev/null
+            grep -F 'pipe_name = "/share/owntone/music/AirPlay.metadata";' "$conf" >/dev/null
             grep -F 'metadata = {' "$TMP/volume-$metadata-$ignore/shairport.conf" >/dev/null
         elif grep -F 'metadata = {' "$TMP/volume-$metadata-$ignore/shairport.conf" >/dev/null; then
             echo "metadata section rendered while disabled" >&2

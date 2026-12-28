@@ -34,7 +34,10 @@ The following options are supported:
 - `name`: advertised AirPlay receiver name.
 - `password`: optional receiver password.
 - `metadata_enabled`: creates `AirPlay.metadata` and forwards title, artist,
-  artwork, and source-volume messages.
+  artwork, and source-volume messages. The AirPlay 2 receiver requests
+  individual metadata tags because OwnTone 29.4 cannot parse the combined
+  plist. Recheck this compatibility setting when upgrading Shairport Sync
+  because upstream marks diagnostics.get_plist_metadata as deprecated.
 - `ignore_volume_control`: when enabled, Shairport does not attenuate PCM based
   on the source volume. Metadata volume messages can still change OwnTone's
   player volume when metadata forwarding is enabled.

@@ -33,6 +33,8 @@ def shairport_verbosity:
   + "  session_timeout = \($session_timeout);\n"
   + "};\n\n"
   + "diagnostics = {\n"
+  # OwnTone 29.4 reads individual DMAP tags, not the AirPlay 2 copl plist.
+  + (if $metadata then "  get_plist_metadata = \"no\";\n" else "" end)
   + "  statistics = \("yes" | q);\n"
   + "  log_verbosity = \($log_verbosity);\n"
   + "  log_show_time_since_startup = \("yes" | q);\n"

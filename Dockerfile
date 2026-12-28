@@ -1,7 +1,7 @@
 FROM owntone/owntone:29.4 AS shairport-build
 
-ARG SHAIRPORT_SYNC_VERSION=5.2.1
-ARG SHAIRPORT_SYNC_SHA256=8f97d1a6e045bc3765b10d0cd64abe467eba343af89fa1e158f7fa28b73c4ab6
+ARG SHAIRPORT_SYNC_VERSION=5.9
+ARG SHAIRPORT_SYNC_SHA256=4f64fa88742f980be8fb376938f8a5d5eab535bfb042da3184074d5ec7d0909e
 
 RUN apk add --no-cache \
         autoconf \
@@ -65,7 +65,7 @@ RUN apk add --no-cache \
 
 COPY --from=shairport-build /tmp/shairport-install/usr/bin/shairport-sync \
     /usr/bin/shairport-sync
-RUN shairport-sync -V | grep -Eq '^5\.2\.1([[:space:]-]|$)'
+RUN shairport-sync -V | grep -Eq '^5\.9([[:space:]-]|$)'
 
 COPY --chmod=755 render-config.sh /usr/local/bin/render-owntone-config
 COPY render-owntone.jq render-shairport.jq /usr/local/lib/owntone-addon/

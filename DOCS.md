@@ -133,7 +133,7 @@ Rollback: restore the pre-update App backup, or set the client identifier to
 
 ## Receiver health checks during playback
 
-Classic Shairport 5.2.1 rejects new TCP connections while a sender owns the
+Classic Shairport can reject new TCP connections while a sender owns the
 session and interruption is disabled. The watchdog therefore checks Linux TCP
 state for established connections on receiver port 5000 before probing OPTIONS,
 and again after a failed probe to cover a sender connecting during the check.

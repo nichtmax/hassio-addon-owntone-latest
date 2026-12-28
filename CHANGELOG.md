@@ -1,3 +1,8 @@
+## 29.4-shairport31
+
+- Update Shairport Sync to 5.9 with a verified source archive and build-time version check.
+- Retain the Classic AirPlay receiver, PCM pipe and existing options.
+
 ## 29.4-shairport30
 
 - Update OwnTone to 29.4 for HomePod OS 27 compatibility and improved AirPlay pause and resume handling.

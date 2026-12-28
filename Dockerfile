@@ -1,4 +1,4 @@
-FROM owntone/owntone:29.3 AS shairport-build
+FROM owntone/owntone:29.4 AS shairport-build
 
 ARG SHAIRPORT_SYNC_VERSION=5.2.1
 ARG SHAIRPORT_SYNC_SHA256=8f97d1a6e045bc3765b10d0cd64abe467eba343af89fa1e158f7fa28b73c4ab6
@@ -40,7 +40,7 @@ RUN autoreconf -fi \
 
 # OwnTone 29.x official image (Alpine + OpenRC). OpenRC manages OwnTone,
 # Avahi, D-Bus, the deterministic renderer, and the focused Shairport bridge.
-FROM owntone/owntone:29.3
+FROM owntone/owntone:29.4
 
 ARG BUILD_ARCH
 ARG BUILD_VERSION=dev

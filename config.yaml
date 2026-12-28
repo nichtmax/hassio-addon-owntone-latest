@@ -1,5 +1,5 @@
 name: OwnTone server
-version: 29.3-shairport30
+version: 29.4-shairport30
 slug: owntone-server
 description: >-
   OwnTone music server with AirPlay, Chromecast, MPD, internet radio, and a
@@ -76,6 +76,7 @@ options:
   fifo: {}
   airplay_shared:
     uncompressed_alac: false
+    mediaremote: true
   airplay: []
   chromecast: []
   spotify:
@@ -179,6 +180,7 @@ schema:
     path: str?
   airplay_shared:
     uncompressed_alac: bool?
+    mediaremote: bool?
   airplay:
     - name: str
       max_volume: int(0,11)?

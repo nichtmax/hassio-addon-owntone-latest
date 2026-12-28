@@ -84,6 +84,7 @@ configuration:
     description: Settings applied to every AirPlay output. Connection ports are fixed by the App.
     fields:
       uncompressed_alac: {name: Uncompressed ALAC, description: Reduce CPU use by sending uncompressed ALAC at the cost of additional network bandwidth.}
+      mediaremote: {name: MediaRemote, description: Allow playback commands from the receiver’s Now Playing tile. Enabled by default.}
   airplay:
     name: AirPlay devices
     description: Per-device AirPlay output overrides. Device names are case-sensitive.

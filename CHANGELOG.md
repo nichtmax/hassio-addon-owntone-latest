@@ -1,3 +1,10 @@
+## 29.4-shairport30
+
+- Update OwnTone to 29.4 for HomePod OS 27 compatibility and improved AirPlay pause and resume handling.
+- Keep the Shairport Sync receiver at 5.2.1.
+- Expose the shared AirPlay MediaRemote setting with its upstream default enabled.
+
+
 ## 29.3-shairport30
 
 - Avoid restarting a healthy Multiroom receiver when Classic AirPlay rejects watchdog connections during an active session.

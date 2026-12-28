@@ -51,6 +51,7 @@ if grep -F 'bit_rate = "192"' "$TMP/supervisor-coercion/owntone.conf" >/dev/null
 fi
 
 render all "$ROOT/tests/fixtures/all-options.json"
+grep -F 'mediaremote = false' "$TMP/all/owntone.conf" >/dev/null
 grep -F 'pipe_sample_rate = 96000' "$TMP/all/owntone.conf" >/dev/null
 grep -F 'pipe_bits_per_sample = 32' "$TMP/all/owntone.conf" >/dev/null
 grep -F 'ignore_volume_control = "no";' "$TMP/all/shairport.conf" >/dev/null

@@ -60,7 +60,7 @@
   },
   "alsa": [{"name": "USB DAC", "nickname": "Desk", "mixer": "PCM", "mixer_device": "hw:1"}],
   "fifo": {"nickname": "Recorder", "path": "/share/owntone/music/output.fifo"},
-  "airplay_shared": {"uncompressed_alac": true},
+  "airplay_shared": {"uncompressed_alac": true, "mediaremote": false},
   "airplay": [{"name": "Speaker \"One\"", "max_volume": 8, "exclude": false, "permanent": true, "reconnect": true, "password": "secret", "airplay2_disable": false, "nickname": "Room"}],
   "chromecast": [{"name": "Display", "max_volume": 7, "exclude": false, "nickname": "Kitchen"}],
   "spotify": {"bitrate": 3, "base_playlist_disable": true, "artist_override": true, "album_override": true, "initscan_disable": true},

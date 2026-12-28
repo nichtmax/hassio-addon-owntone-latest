@@ -58,6 +58,7 @@ alsa.mixer_device
 fifo.nickname
 fifo.path
 airplay_shared.uncompressed_alac
+airplay_shared.mediaremote
 airplay.name
 airplay.max_volume
 airplay.exclude

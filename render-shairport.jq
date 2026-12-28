@@ -20,6 +20,7 @@ def shairport_verbosity:
 | (if $ignore_volume then "yes" else "no" end) as $ignore_text
 | (if $allow_interruption then "yes" else "no" end) as $interruption_text
 | "general = {\n"
+  + "  service_type = \"airplay2\";\n"
   + "  name = \($name | q);\n"
   + (if $password == "" then "" else "  password = \($password | q);\n" end)
   + "  output_backend = \("pipe" | q);\n"

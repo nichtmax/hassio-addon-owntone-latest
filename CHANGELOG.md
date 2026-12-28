@@ -1,3 +1,9 @@
+## 29.4-shairport32
+
+- Enable AirPlay 2 reception with Shairport Sync 5.9 and supervised NQPTP 1.2.9.
+- Move the receiver health check to TCP 7000. Keep the existing PCM pipe and room routing.
+- Reserve UDP 319, 320 and 9000 on the host. Restore the previous backup for Classic AirPlay.
+
 ## 29.4-shairport31
 
 - Update Shairport Sync to 5.9 with a verified source archive and build-time version check.

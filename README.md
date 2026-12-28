@@ -1,7 +1,7 @@
 # OwnTone App for Home Assistant
 
 This Home Assistant App runs OwnTone 29.4 with a focused Shairport Sync 5.9
-receiver for multi-room AirPlay ingress:
+AirPlay 2 receiver with NQPTP 1.2.9 for multi-room playback:
 
 `AirPlay source → Shairport Sync → PCM pipe → OwnTone → selected outputs`
 

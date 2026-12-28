@@ -80,8 +80,8 @@ class HealthcheckTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             table = Path(tmp) / "tcp"
             for address in ("0100007F", "00000000000000000000000001000000"):
-                for port, state, expected in ((5000, "01", True), (5001, "01", False),
-                                               (5000, "0A", False), (5000, "08", False)):
+                for port, state, expected in ((7000, "01", True), (5000, "01", False),
+                                               (7000, "0A", False), (7000, "08", False)):
                     with self.subTest(address=address, port=port, state=state):
                         table.write_text(f"header\n0: {address}:{port:04X} {address}:ABCD {state} 0\n")
                         self.assertEqual(healthcheck.has_active_session(tables=[str(table)]), expected)

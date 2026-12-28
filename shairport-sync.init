@@ -27,7 +27,7 @@ output_log=/proc/1/fd/1
 error_log=/proc/1/fd/2
 
 depend() {
-    need owntone
+    need owntone nqptp
 }
 
 start_pre() {

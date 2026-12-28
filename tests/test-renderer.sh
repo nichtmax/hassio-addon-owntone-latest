@@ -19,6 +19,7 @@ ruby -ryaml -rjson -e \
     "$ROOT/config.yaml" > "$TMP/default.json"
 
 render default "$TMP/default.json"
+grep -F 'service_type = "airplay2";' "$TMP/default/shairport.conf" >/dev/null
 grep -F 'user_agent = "AirPlay/490.16"' "$TMP/default/owntone.conf" >/dev/null
 jq '.general.user_agent = "custom-client/1.0"' "$TMP/default.json" > "$TMP/user-agent.json"
 render user-agent "$TMP/user-agent.json"

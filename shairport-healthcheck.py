@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Bounded, non-playing Classic AirPlay OPTIONS probe for OpenRC."""
+"""Bounded, non-playing AirPlay 2 OPTIONS probe for OpenRC."""
 from pathlib import Path
 import socket
 import sys
 import time
 
 
-def probe(host="127.0.0.1", port=5000, timeout=3):
+def probe(host="127.0.0.1", port=7000, timeout=3):
     deadline = time.monotonic() + timeout
     try:
         with socket.create_connection((host, port), timeout=timeout) as sock:
@@ -30,8 +30,8 @@ def probe(host="127.0.0.1", port=5000, timeout=3):
         return False
 
 
-def has_active_session(port=5000, tables=("/proc/net/tcp", "/proc/net/tcp6")):
-    """Classic Shairport rejects even OPTIONS connections while a sender is active.
+def has_active_session(port=7000, tables=("/proc/net/tcp", "/proc/net/tcp6")):
+    """Avoid opening a probe connection during an established sender session.
 
     Read kernel socket state without opening or consuming the PCM pipe. Shairport's
     session timeout/TCP keepalive and OpenRC process supervision remain responsible

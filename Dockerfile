@@ -11,10 +11,25 @@ RUN apk add --no-cache \
         curl \
         ffmpeg-dev \
         libconfig-dev \
+        libgcrypt-dev \
+        libplist-dev \
+        libplist-util \
+        libsodium-dev \
+        linux-headers \
+        util-linux-dev \
+        xxd \
         libtool \
         openssl-dev \
         pkgconf \
         popt-dev
+
+ARG NQPTP_VERSION=1.2.9
+ARG NQPTP_SHA256=6aa1d73b8ee760bf19378c319db0d0537a867ff961764b150e19f87d96a02210
+WORKDIR /tmp/nqptp
+RUN curl -fsSL "https://github.com/mikebrady/nqptp/archive/refs/tags/${NQPTP_VERSION}.tar.gz" -o source.tar.gz \
+    && printf '%s  %s\n' "$NQPTP_SHA256" source.tar.gz | sha256sum -c - \
+    && tar -xzf source.tar.gz --strip-components=1 \
+    && autoreconf -fi && ./configure && make -j2
 
 WORKDIR /tmp/shairport-sync
 RUN curl -fsSL \
@@ -29,6 +44,7 @@ RUN autoreconf -fi \
     && ./configure \
         --prefix=/usr \
         --sysconfdir=/etc \
+        --with-airplay-2 \
         --with-avahi \
         --with-ffmpeg \
         --with-metadata \
@@ -57,6 +73,10 @@ LABEL \
 
 # Install only the runtime libraries required by the focused source build.
 RUN apk add --no-cache \
+        libgcrypt \
+        libplist \
+        libsodium \
+        libuuid \
         libconfig \
         jq \
         popt \
@@ -65,7 +85,11 @@ RUN apk add --no-cache \
 
 COPY --from=shairport-build /tmp/shairport-install/usr/bin/shairport-sync \
     /usr/bin/shairport-sync
-RUN shairport-sync -V | grep -Eq '^5\.9([[:space:]-]|$)'
+COPY --from=shairport-build /tmp/nqptp/nqptp /usr/bin/nqptp
+RUN shairport-sync -V | grep -Eq '^5\.9-AirPlay2-smi11-' \
+    && nqptp -V | grep -F 'smi11'
+COPY --chmod=755 nqptp.init /etc/init.d/nqptp
+RUN ln -sf /etc/init.d/nqptp /etc/runlevels/default/nqptp
 
 COPY --chmod=755 render-config.sh /usr/local/bin/render-owntone-config
 COPY render-owntone.jq render-shairport.jq /usr/local/lib/owntone-addon/

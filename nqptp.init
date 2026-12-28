@@ -1,0 +1,12 @@
+#!/sbin/openrc-run
+# shellcheck shell=sh
+# shellcheck disable=SC2034
+description="PTP timing for the AirPlay 2 receiver"
+supervisor=supervise-daemon
+command=/usr/bin/nqptp
+pidfile=/run/nqptp.supervisor.pid
+respawn_delay=5
+respawn_max=0
+retry="TERM/5/KILL/5"
+output_log=/proc/1/fd/1
+error_log=/proc/1/fd/2

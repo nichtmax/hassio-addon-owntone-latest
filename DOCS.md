@@ -81,13 +81,16 @@ are written to the App log, and diagnostic verbosity follows `general.loglevel`:
 
 Host networking is required for multicast discovery. OwnTone binds its web/API
 and DAAP service on 3689, websocket service on 3688, MPD on 6600, and fixed
-AirPlay output ports on 3690/3691. Shairport Sync uses its standard AirPlay
-receiver ports. Avoid running another instance on the same host concurrently.
+AirPlay output ports on 3690/3691. Shairport Sync requires AirPlay 2 on TCP 7000. OpenRC starts
+NQPTP before the receiver in the same container. Reserve UDP 319 and 320
+for PTP and UDP 9000 for local timing control. No external port forwarding
+is needed. If timing is unavailable the receiver retries instead of silently
+switching to Classic. Restore the previous App backup to return to Classic. Avoid running another instance on the same host concurrently.
 
 ## Automatic AirPlay recovery
 
 OpenRC supervises Shairport Sync and restarts a crashed receiver after 10
-seconds. After a 60-second startup grace period, it checks localhost:5000 every
+seconds. After a 60-second startup grace period, it checks localhost:7000 every
 30 seconds using a non-playing RTSP OPTIONS request. Three failed probes, each
 bounded to three seconds and separated by five seconds, trigger receiver-only
 recovery. A successful retry cancels recovery. Checks do not start a stream,
@@ -133,9 +136,8 @@ Rollback: restore the pre-update App backup, or set the client identifier to
 
 ## Receiver health checks during playback
 
-Classic Shairport can reject new TCP connections while a sender owns the
-session and interruption is disabled. The watchdog therefore checks Linux TCP
-state for established connections on receiver port 5000 before probing OPTIONS,
+To avoid probing during playback, the watchdog checks Linux TCP
+state for established connections on receiver port 7000 before probing OPTIONS,
 and again after a failed probe to cover a sender connecting during the check.
 Idle receivers still require a valid RTSP response; three failures trigger
 receiver-only recovery. IPv4 and IPv6 sessions are recognized.
